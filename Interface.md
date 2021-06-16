@@ -7,7 +7,7 @@ The SafePOSIX-Rust interface exposes SafePOSIX to these libraries in four files:
 1. file.rs - filesystem related calls
 2. comm.rs - network related calls
 3. timer.rs - time related calls
-4. misc.rs - locks, etc.
+4. misc.rs - locks, serialization, etc.
 
 These files make up our interface module, and are the only place libraries are imported via `use`. This allows us to fuzz this slimmer interface for kernel access to ensure the broader SafePOSIX code can only access the popular paths.
 

@@ -24,9 +24,22 @@ The cage table is protected by a RW lock. All system calls access the cage table
 
 When the system call method returns, the dispatcher returns the return/error code to NaCl.
 
-
 ## Cage Objects
 
+* Cage ID (integer)
+* Current Working Directory (String)
+* Parent ID (integer)
+* File Descriptor Table (Locked Hashmap of integers -> Descriptor Enums)
+
+
+### File Descriptor Table
+
+The file descriptor table is a hash map of fd integers to our file descriptor representations. File Descriptors are implemented as an Enum that can correspond to four descriptor types (File, Directory, Socket, File). Each of these descriptor types is a struct with its corresponding fields which can be seen in [cage.rs](https://github.com/Lind-Project/safeposix-rust/blob/main/src/safeposix/cage.rs)
+
 ### System Calls
+
+Each cage object has methods corresponding to each system call. These calls are implemented either as filesystem related calls, system related calls, or network related calls in their respective files. 
+
+Each system call either returns a return code, or an error code (which is generated from [the errno Enum](https://github.com/Lind-Project/safeposix-rust/blob/main/src/safeposix/syscalls/errnos.rs)).
 
 ## FS Metadata Object

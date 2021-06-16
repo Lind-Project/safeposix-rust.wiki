@@ -10,7 +10,9 @@ Detailed [here](https://github.com/Lind-Project/safeposix-rust/wiki/Interface), 
 
 The dispatcher receives system call requests from Native Client. Since SafePOSIX-Rust is loaded as a shared object, these RPC calls are direct function calls. 
 
-The dispatcher function receives calls in the format: `dispatcher(cageid: i32, callnum: i32, arg1: Arg, arg2: Arg, arg3: Arg, arg4: Arg, arg5: Arg, arg6: Arg)`
+The dispatcher function receives calls in the format: 
+
+`dispatcher(cageid: i32, callnum: i32, arg1: Arg, arg2: Arg, arg3: Arg, arg4: Arg, arg5: Arg, arg6: Arg)`
 
 Each call sends the cage ID number from which it is submitted and the syscall number as integers, followed by six arguments.
 

@@ -26,6 +26,7 @@ No modules from the stdlibrary or crates should be imported via `use`. Everythin
 If you ever have to type the word `use`, **YOU ARE PROBABLY DOING SOMETHING WRONG.**
 
 **If/Else Statements**
+
 These generally should be on separate lines. There is some leeway if the else portion is very short and keeping it on the same line actually _improves_ readability.
 
 **Locked Data Structures**

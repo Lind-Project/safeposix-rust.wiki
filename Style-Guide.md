@@ -31,6 +31,7 @@ These generally should be on separate lines. There is some leeway if the else po
 You will frequently need to use data structures such as the global FS_METADATA and CAGE_TABLE, as well as the file descriptor table within each cage.
 
 It is worth assigning these on one line such as:
+
 `let mut fdtable = self.filedescriptortable.write().unwrap();`
 
 where you will use (_mut_/write) to change the DS and (~~mut~~/read) to simply access them.
@@ -38,6 +39,7 @@ where you will use (_mut_/write) to change the DS and (~~mut~~/read) to simply a
 **Return and Error Codes**
 
 Syscall return codes should be clearly marked. For example, if a function returns 0, we should annotate it such as:
+
 `0 //chdir has succeeded!;`
 
 Error codes should be set via the `syscall_error` function. For example:

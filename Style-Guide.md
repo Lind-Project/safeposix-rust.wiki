@@ -21,7 +21,9 @@ SafePOSIX-Rust is a project under the maintenance of NYU Tandon's [Secure System
 # SafePOSIX-Rust Specifics
 
 **No Imports (use statements)**
-No modules from the stdlibrary or crates should be imported via `use`. Everything you need to implement SafePOSIX should be provided via the interface files. If you ever have to type the word `use`, **YOU ARE PROBABLY DOING SOMETHING WRONG.**
+No modules from the stdlibrary or crates should be imported via `use`. Everything you need to implement SafePOSIX should be provided via the interface files. 
+
+If you ever have to type the word `use`, **YOU ARE PROBABLY DOING SOMETHING WRONG.**
 
 **If/Else Statements**
 These generally should be on separate lines. There is some leeway if the else portion is very short and keeping it on the same line actually _improves_ readability.

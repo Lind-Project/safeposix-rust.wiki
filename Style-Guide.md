@@ -2,6 +2,11 @@
 
 ## Rust
 
+Rust maintains a set of API Guidelines [here](https://rust-lang.github.io/api-guidelines/about.html). Before starting work on this project, it's important to review these guidelines.
+
+We particularly want to pay attention to documenting and handling anything labeled `unsafe`.
+
+
 ## SSL
 
 SafePOSIX-Rust is a project under the maintenance of NYU Tandon's [Secure Systems Lab](https://ssl.engineering.nyu.edu/). The lab maintains [coding guidelines](https://github.com/secure-systems-lab/code-style-guidelines) for several languages. Though no official Rust guidelines currently exist, the guidlines for commenting as applied to Python also apply here. 
@@ -15,3 +20,26 @@ SafePOSIX-Rust is a project under the maintenance of NYU Tandon's [Secure System
 
 # SafePOSIX-Rust Specifics
 
+**No Imports (use statements)**
+No modules from the stdlibrary or crates should be imported via `use`. Everything you need to implement SafePOSIX should be provided via the interface files. If you ever have to type the word `use`, **YOU ARE PROBABLY DOING SOMETHING WRONG.**
+
+**If/Else Statements**
+These generally should be on separate lines. There is some leeway if the else portion is very short and keeping it on the same line actually _improves_ readability.
+
+**Locked Data Structures**
+
+You will frequently need to use data structures such as the global FS_METADATA and CAGE_TABLE, as well as the file descriptor table within each cage.
+
+It is worth assigning these on one line such as:
+`let mut fdtable = self.filedescriptortable.write().unwrap();`
+
+where you will use (_mut_/write) to change the DS and (~~mut~~/read) to simply access them.
+
+**Return and Error Codes**
+
+Syscall return codes should be clearly marked. For example, if a function returns 0, we should annotate it such as:
+`0 //chdir has succeeded!;`
+
+Error codes should be set via the `syscall_error` function. For example:
+
+`syscall_error(Errno::ENOTDIR, "chdir", "the last component in path is not a directory")`

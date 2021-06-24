@@ -43,7 +43,7 @@ where you will use (_mut_/write) to change the DS and (~~mut~~/read) to simply a
 
 Syscall return codes should be clearly marked. For example, if a function returns 0, we should annotate it such as:
 
-`0 //chdir has succeeded!;`
+`0 //chdir has succeeded!`
 
 Error codes should be set via the `syscall_error` function. For example:
 

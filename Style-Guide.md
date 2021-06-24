@@ -48,3 +48,7 @@ Syscall return codes should be clearly marked. For example, if a function return
 Error codes should be set via the `syscall_error` function. For example:
 
 `syscall_error(Errno::ENOTDIR, "chdir", "the last component in path is not a directory")`
+
+**Currently Unsupported Operations**
+
+If there is something that we are purposefully leaving blank but either is specified in POSIX or is something we will need to get to later (i.e. network interoperability inside an existing syscall), return a syscall_error with error code EOPNOTSUPP with an explanation string explaining what exactly is not implemented.

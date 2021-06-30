@@ -16,7 +16,7 @@ SafePOSIX is then built using this interface. No library imports via `use` are a
 
 ## File
 
-File.rs includes the following interface functions:
+File.rs includes the following interface data structures and functions:
 
 **OPEN_FILES** - a global locked hash-set of open files
 
@@ -29,4 +29,11 @@ File.rs includes the following interface functions:
 * writefile_from_string - writes to entire file from Rust String (used for metadata persistence)
 * zerofill_at - writes a specified number of 0's to file
 * as_fd_handle_raw_int - gets system fd number of open file
+
+**openfile** - opens an EmulatedFile
+
+**removefile** - safely removes a file
+
+**listfiles** - returns a list of open files
+
 

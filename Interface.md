@@ -18,5 +18,8 @@ SafePOSIX is then built using this interface. No library imports via `use` are a
 
 File.rs includes the following interface functions:
 
-* EmulatedFile - a struct that includes: the filename (String), the filepath, the file object (Rust File w/ Lock), and the filesize (usize)
-* EmulatedFile includes the following methods - new (constructor), close, readat (reads a file from offset location to a C-buffer), writeat (writes from a C-buffer to a file at given offset), 
+EmulatedFile - a struct that includes: the filename (String), the filepath, the file object (Rust File w/ Lock), and the filesize (usize), it includes the following methods:
+* new (constructor)
+* close
+* readat (reads a file from offset location to a C-buffer)
+* writeat (writes from a C-buffer to a file at given offset), 

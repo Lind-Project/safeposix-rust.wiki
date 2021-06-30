@@ -43,3 +43,6 @@ Each cage object has methods corresponding to each system call. These calls are 
 Each system call either returns a return code, or an error code (which is generated from [the errno Enum](https://github.com/Lind-Project/safeposix-rust/blob/main/src/safeposix/syscalls/errnos.rs)).
 
 ## FS Metadata Object
+
+
+## Major Changes from SafePOSIX-Repy

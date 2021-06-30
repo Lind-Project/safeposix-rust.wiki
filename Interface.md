@@ -36,4 +36,44 @@ File.rs includes the following interface data structures and functions:
 
 **listfiles** - returns a list of open files
 
+It also publicly exposes the types PathBuf, Path, Component, OsString, and SyncLazy (used for globals) under our own aliases
+
+## Comm
+
+TBD
+
+## Misc
+
+Misc.rs includes the following interface data structures and functions:
+
+**log_to_stdout** - prints string to stdout
+
+**log_to_stderr** - prints string to stderr
+
+**log_from_ptr** - prints c-buffer to stdout
+
+**fillrandom** - fills a buffer with random bytes from /dev/urandom
+
+**fillzero** - fills a buffer with zeros
+
+**new_hashmap** - creates a new hashmap
+
+**charstar_to_ruststr** - converts a c-buffer to a Rust string
+
+
+It also publicly exposes the types HashMap, RwLock, Arc under our own aliases.
+
+### serde
+
+misc.rs also exposes some of the serde crate for serialization. This includes:
+
+**Serialize, Deserialize** - traits to be extended to structs for serialization
+
+**serde_serialize_to_string** - function to serialize a data-structure to a Rust string
+
+**serde_deserialize_from_string** - function to deserialize a Rust string back into the appropriate data structure.
+
+## timer.rs
+
+timer.rs includes the following interface data structures and functions:
 

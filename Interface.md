@@ -77,3 +77,12 @@ misc.rs also exposes some of the serde crate for serialization. This includes:
 
 timer.rs includes the following interface data structures and functions:
 
+**timestamp** - get system time as an unsigned 64-bit integer
+
+**starttimer** - create a new timer
+
+**readtimer** - read from created timer
+
+**sleep_ms** - sleep for x milliseconds
+
+It also publicly exposes the types Instant and Duration under our own aliases.

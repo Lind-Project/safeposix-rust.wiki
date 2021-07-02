@@ -42,7 +42,17 @@ Each cage object has methods corresponding to each system call. These calls are 
 
 Each system call either returns a return code, or an error code (which is generated from [the errno Enum](https://github.com/Lind-Project/safeposix-rust/blob/main/src/safeposix/syscalls/errnos.rs)).
 
-## FS Metadata Object
+## FS Metadata Table
+
+Our metadata table is similar to how the metadatatable from SafePOSIX-Repy operated.
+
+The table is represented by a struct with fields:
+
+* nextinode - usize
+* dev_ud - u64
+* inodetable - hashmap of usize to InodeEnum
+
+The Inode Enum can describe a variety of Inode structs which include: Generic (for File/Pipe/Socket), Device, and Directory.
 
 
 

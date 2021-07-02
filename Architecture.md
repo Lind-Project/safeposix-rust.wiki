@@ -45,7 +45,8 @@ Each system call either returns a return code, or an error code (which is genera
 ## FS Metadata Object
 
 
-## Major Changes from SafePOSIX-Repy
+
+# Major Changes from SafePOSIX-Repy
 
 Moving to Rust has allowed us some helpful structural changes. These are some of the major changes from Repy to Rust:
 

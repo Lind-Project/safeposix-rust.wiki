@@ -46,3 +46,36 @@ Each system call either returns a return code, or an error code (which is genera
 
 
 ## Major Changes from SafePOSIX-Repy
+
+Moving to Rust has allowed us some helpful structural changes. These are some of the major changes from Repy to Rust:
+
+### Locks
+
+Instead of the lock object that is provided in Repy, we wrap our data structures in locks (as well as atomic reference counts). We've chosen to use RWLocks to give us the option of having multiple readers when allowed (there can only be one writer at a time.)
+
+This allows us to unlock for the scope of the variable, instead of having to track lock objects and using them to bound sections of code.
+
+### Globals/SyncLazy
+
+Rust doesn't allow global data structures where initialization is required. However, it is useful for us to have these for things such as a the Cage Table and FSMetadata. We use [SyncLazy](https://doc.rust-lang.org/std/lazy/struct.SyncLazy.html), which is in the process of being added to the Rust Standard Library, to manage these data structures with global scope.
+
+### Args via Unions
+Since we will be loading SafePOSIX-Rust into Lind as a shared object, and not as script fed to an interpreter, we can change our RPC to direct functions calls. To do this, we still need to translate data types from C to data types from Rust. To do this we use [C-style Unions](https://doc.rust-lang.org/reference/type-layout.html#reprc-unions). Each argument is sent as an `Arg` union, which is interpreted in our dispatcher as the appropriate data type for its corresponding system call.
+
+### Buffers/C-Structs 
+
+Buffers/strings used to be packaged as Python strings and then sent to SafePOSIX-Repy. We found this to be extremely slow for large strings. We now are able to send the pointer to these buffers using the above `Arg` system. This is also true for buffers that need to be populated, and even Struct pointers.
+
+For structs, we're able to declare C-style structs in Rust and populate them as we are populating the struct in C. This lets us avoid costly things like struct packing.
+
+### Enums
+We now represent objects like Inodes and File Descriptors as Rust Enums. This way we can use different structs for different object types while still describing the same base object. For example our file descriptors can represent either Files, Streams, Sockets, or Pipes, each with their own fields.
+
+### Errnos
+
+We use C-style enums to represent Errnos, which match an integer to a code-string. We've created a function to display proper error messages while returning Errnos for verbose logging.
+
+### Serialization
+
+We now use the crate `serde` for serialization instead of the original handspun serializer which was very slow.
+

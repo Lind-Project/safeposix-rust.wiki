@@ -47,9 +47,9 @@ The following are a breif description of the public methods
 - `insert_next_pipe` - given a pipe, insert it into the pipe table
 - `add_to_fd_table`, `rm_from_fd_table`, and `changedir` are **UNUSED!**
 
-## FS Metadata Table
+## FS Metadata
 
-Our metadata table is similar to how the metadatatable from SafePOSIX-Repy operated.
+Our metadata table (in the code, this is `FilesystemMetadata` struct) is similar to how the metadatatable from SafePOSIX-Repy operated.
 
 The table is represented by a struct with fields:
 
@@ -57,9 +57,9 @@ The table is represented by a struct with fields:
 * dev_ud - u64
 * inodetable - hashmap of usize to InodeEnum
 
-The Inode Enum can describe a variety of Inode structs which include: Generic (for File/Pipe/Socket), Device, and Directory.
+The Inode Enum can describe a variety of Inode structs which include: File(generic), CharDev, Socket, Directory
 
-
+This metadata is stored in the file `lind.metadata`, `init_fs_metadata()` will read and restore the metadata from this file if it exists, otherwise, use `blank_fs_init()`. 
 
 # Major Changes from SafePOSIX-Repy
 

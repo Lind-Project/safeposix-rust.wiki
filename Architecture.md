@@ -31,16 +31,21 @@ When the system call method returns, the dispatcher returns the return/error cod
 * Parent ID (integer)
 * File Descriptor Table (Locked Hashmap of integers -> Descriptor Enums)
 
-
 ### File Descriptor Table
 
-The file descriptor table is a hash map of fd integers to our file descriptor representations. File Descriptors are implemented as an Enum that can correspond to four descriptor types (File, Directory, Socket, File). Each of these descriptor types is a struct with its corresponding fields which can be seen in [cage.rs](https://github.com/Lind-Project/safeposix-rust/blob/main/src/safeposix/cage.rs)
+The file descriptor table is a hash map of fd integers to our file descriptor representations. File Descriptors are implemented as an Enum that can correspond to five descriptor types (File, Stream, Socket, Pipe, Epoll). Each of these descriptor types is a struct with its corresponding fields which can be seen in [cage.rs](https://github.com/Lind-Project/safeposix-rust/blob/main/src/safeposix/cage.rs)
 
 ### System Calls
 
-Each cage object has methods corresponding to each system call. These calls are implemented either as filesystem related calls, system related calls, or network related calls in their respective files. 
+Each cage object has public methods corresponding to each system call. These calls are implemented either as filesystem related calls, system related calls, or network related calls in their respective files. 
 
 Each system call either returns a return code, or an error code (which is generated from [the errno Enum](https://github.com/Lind-Project/safeposix-rust/blob/main/src/safeposix/syscalls/errnos.rs)).
+
+The following are a breif description of the public methods
+- `get_next_fd` - get the next available fd number
+- `load_lower_handle_stubs` - initialize standard in/out/err descriptors
+- `insert_next_pipe` - given a pipe, insert it into the pipe table
+- `add_to_fd_table`, `rm_from_fd_table`, and `changedir` are **UNUSED!**
 
 ## FS Metadata Table
 

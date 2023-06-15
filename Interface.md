@@ -2,12 +2,13 @@
 
 One element of our security model is to contain our kernel calls to the ["popular paths".](https://www.usenix.org/conference/atc17/technical-sessions/presentation/li-yiwen) To ensure this, SafePOSIX-Rust must only call to libraries (via the Rust standard libraries, and any crates) via paths that limit kernel calls to these popular paths.
 
-The SafePOSIX-Rust interface exposes SafePOSIX to these libraries in four files:
+The SafePOSIX-Rust interface exposes SafePOSIX to these libraries in five files:
 
 1. file.rs - filesystem related calls
 2. comm.rs - network related calls
 3. timer.rs - time related calls
 4. misc.rs - locks, serialization, etc.
+5. pipe.rs - pipes based on Lock-Free Circular Buffer
 
 These files make up our interface module, and are the only place libraries are imported via `use`. This allows us to fuzz this slimmer interface for kernel access to ensure the broader SafePOSIX code can only access the popular paths.
 
@@ -116,7 +117,7 @@ misc.rs also exposes some of the serde crate for serialization. This includes:
 
 **serde_deserialize_from_string** - function to deserialize a Rust string back into the appropriate data structure.
 
-## timer.rs
+## Timer
 
 timer.rs includes the following interface data structures and functions:
 
@@ -129,3 +130,20 @@ timer.rs includes the following interface data structures and functions:
 **sleep_ms** - sleep for x milliseconds
 
 It also publicly exposes the types Instant and Duration under our own aliases.
+
+## Pipe
+
+pipe.rs includes the following interface data structures and functions:
+
+**new_pipe** -  creates a new instance of the EmulatedPipe struct with a specified size
+
+**EmulatedPipe** - a struct that includes: the write end of a ring buffer, the read end of a ring buffer, the reference count for the write end, the reference count for the read end, size of ring buffer (usize), indicator whether the end of file has been reached.
+* new_with_capacity - create a new EmulatedPipe instance with the specified size and initializes the other fields accordingly
+* set_eof - set eof flag to true
+* get_write_ref - return the current reference count for the write end
+* get_read_ref - return the current reference count for the read end 
+* incr_ref - increment the reference count for either the read or write end based on the provided flags 
+* decr_ref - decrement the reference count for either the read or write end based on the provided flags 
+* write_to_pipe - write length bytes from pointer into pipe
+* read_from_pipe - read length bytes from the pipe into pointer
+

@@ -40,7 +40,50 @@ It also publicly exposes the types PathBuf, Path, Component, OsString, and SyncL
 
 ## Comm
 
-TBD
+Comm.rs includes the following interface data structures and functions to work with Unix, IPv4, and IPv6 socket:
+
+**GenSockaddr** - a generic socket address and can be one of three types: Unix, V4 (IPv4), or V6 (IPv6)
+* port - access port
+* set_port - modify the port
+* addr - access the address
+* set_addr - modify the address
+* set_family - modify the family
+* get_family - access the family
+* path - access the path
+
+**GenIpaddr** - a generic IP address and can be either V4 (IPv4) or V6 (IPv6)
+* is_unspecified - check if an IP address is unspecified
+* from_string - parse an IP address from a string
+
+**SockaddrUnix** - a Unix socket address and contains the sun_family (family identifier) and sun_path (path) fields
+
+
+**new_sockaddr_unix** - create a new Unix address
+**gen_ud_path** - generate a unique Unix domain path
+
+**V4Addr** - IPv4 address
+
+**SockaddrV4** - IPv4 socket address, sin_family for family identifier, sin_port for port number, sin_addr for IPv4 address
+
+**V6Addr** - IPv6 address, sin6_family for family identifier, sin6_port for port number, sin6_flowinfo for IPv6 flow information, sin6_addr for IPv6 address, sin6_scope_id for IPv6 scope identifier
+
+**SockaddrV6** - IPv6 socket address
+
+**Socket** - a socket and contains the refcnt (reference count) and raw_sys_fd (raw system file descriptor) fields
+* new - create a new socket
+* bind - bind socket to a specific address
+* connect - connect to a remote address
+* sendto - send data
+* recvfrom - receive data
+* recvfrom_nonblocking - receive data from a socket in non-blocking mode
+* listen - listen for incoming connections
+* set_blocking - set the socket to blocking mode
+* set_nonblocking - set the socket to non-blocking mode
+* accept - accept new connections
+* nonblock_accept - accept a new non-blocking connection
+* setsockopt - set options on a socket
+* check_rawconnection - check the status of a raw socket connection
+* drop -  release any system resources associated with the socket
 
 ## Misc
 

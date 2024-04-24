@@ -1,8 +1,16 @@
 # General Guidelines
 
+## Development Guideline
+
+- All PRs should be merged to the Develop branch
+
+- Any imports from the standard library or any crates should be done in an interface file
+
 ## Rust
 
 Rust maintains a set of API Guidelines [here](https://rust-lang.github.io/api-guidelines/about.html). Before starting work on this project, it's important to review these guidelines.
+
+For this project, we adhere to the official Rust style guide to ensure consistency and best practices in our code. For detailed information and guidelines, please refer to [the official Rust style guide](https://doc.rust-lang.org/stable/style-guide/index.html).
 
 We particularly want to pay attention to documenting and handling anything labeled `unsafe`.
 
@@ -20,7 +28,12 @@ SafePOSIX-Rust is a project under the maintenance of NYU Tandon's [Secure System
 
 # SafePOSIX-Rust Specifics
 
+- No unesscessary whitespace.
+
+- Files should end in newlines.
+
 **No Imports (use statements)**
+
 No modules from the stdlibrary or crates should be imported via `use`. Everything you need to implement SafePOSIX should be provided via the interface files. 
 
 If you ever have to type the word `use`, **YOU ARE PROBABLY DOING SOMETHING WRONG.**

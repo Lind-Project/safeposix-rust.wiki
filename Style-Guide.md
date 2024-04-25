@@ -1,10 +1,11 @@
-# General Guidelines
+# General Development Guidelines
 
-## Development Guideline
+## Project Specific Guidelines
 
 - All PRs should be merged to the Develop branch
 
 - Any imports from the standard library or any crates should be done in an interface file
+
 
 ## Rust
 
@@ -26,9 +27,9 @@ SafePOSIX-Rust is a project under the maintenance of NYU Tandon's [Secure System
 * Code documentation that contradicts the code is worse than no code documentation. Always make a priority of keeping the docstrings and comments up-to-date when the code changes.
 
 
-# SafePOSIX-Rust Specifics
+# Project Specific Style Guidelines
 
-- No unesscessary whitespace.
+- No unnecessary whitespace.
 
 - Files should end in newlines.
 
@@ -36,7 +37,8 @@ SafePOSIX-Rust is a project under the maintenance of NYU Tandon's [Secure System
 
 No modules from the stdlibrary or crates should be imported via `use`. Everything you need to implement SafePOSIX should be provided via the interface files. 
 
-If you ever have to type the word `use`, **YOU ARE PROBABLY DOING SOMETHING WRONG.**
+If you ever have to type the word `use` in non-interface files, **YOU ARE PROBABLY DOING SOMETHING WRONG.**
+
 
 **If/Else Statements**
 

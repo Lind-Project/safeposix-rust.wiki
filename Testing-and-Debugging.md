@@ -1,7 +1,5 @@
 # Testing and Debugging
 
-## Unit Tests
-
 ## Syscall Test Suite
 
 To run all the unit tests of syscalls, simply witch to the `safeposix-rust` directory and run `cargo test --lib`. To skip some tests, you can comment out unwanted tests at `safeposix-rust/src/tests/mod.rs`.
@@ -117,3 +115,8 @@ The RustPosix test suite majorly performs three kinds of tests
     20. `ut_lind_net_domain_socket`: This function will test the ability to create and use Unix domain sockets for inter-process communication.
 
     21. `ut_lind_net_epoll`: This function will test the `epoll` system call, which is a variant of `poll` that can be used to monitor multiple file descriptors to see if I/O is possible on any of them .
+
+
+## Unit Tests
+
+It's useful to add [unit tests](https://doc.rust-lang.org/rust-by-example/testing/unit_testing.html) for helper functions that can be performed on their own.
